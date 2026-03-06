@@ -1,1 +1,284 @@
-hlo kic people
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utsu Fashion</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI', sans-serif;
+margin:0;
+background:#f5f6fa;
+color:#333;
+transition:0.3s;
+}
+
+.dark{
+background:#1e1e1e;
+color:white;
+}
+
+/* Header */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.dark header{
+background:#2b2b2b;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#ff4d6d;
+}
+
+nav button{
+margin:5px;
+padding:8px 15px;
+border:none;
+background:#eee;
+border-radius:5px;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#ff4d6d;
+color:white;
+}
+
+/* search */
+
+.search{
+padding:20px;
+text-align:center;
+}
+
+.search input{
+width:60%;
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* product grid */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px 40px;
+}
+
+/* product card */
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+}
+
+.dark .card{
+background:#2b2b2b;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px;
+}
+
+.price{
+color:#ff4d6d;
+font-weight:bold;
+margin:10px;
+}
+
+.rating{
+margin:10px;
+color:gold;
+}
+
+.card button{
+margin:10px;
+padding:10px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* cart */
+
+.cart{
+position:fixed;
+right:0;
+top:0;
+width:250px;
+height:100%;
+background:white;
+box-shadow:-2px 0 10px rgba(0,0,0,0.2);
+padding:20px;
+overflow:auto;
+}
+
+.dark .cart{
+background:#2b2b2b;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#333;
+color:white;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Utsu Fashion</div>
+
+<nav>
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('men')">Men</button>
+<button onclick="filterProducts('women')">Women</button>
+<button onclick="filterProducts('kids')">Kids</button>
+<button onclick="filterProducts('shoes')">Shoes</button>
+<button onclick="toggleDark()">🌙</button>
+</nav>
+
+</header>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search products..." onkeyup="searchProducts()">
+</div>
+
+<section class="products" id="products">
+
+<div class="card" data-category="men">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<h3>Men T-Shirt</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p class="price">$25</p>
+<button onclick="addCart('Men T-Shirt')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="women">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+<h3>Women Dress</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p class="price">$45</p>
+<button onclick="addCart('Women Dress')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="kids">
+<img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4">
+<h3>Kids Outfit</h3>
+<div class="rating">⭐⭐⭐⭐</div>
+<p class="price">$20</p>
+<button onclick="addCart('Kids Outfit')">Add to Cart</button>
+</div>
+
+<div class="card" data-category="shoes">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<h3>Running Shoes</h3>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p class="price">$60</p>
+<button onclick="addCart('Running Shoes')">Add to Cart</button>
+</div>
+
+</section>
+
+<div class="cart">
+<h2>Shopping Cart</h2>
+<ul id="cartItems"></ul>
+</div>
+
+<footer>
+© 2026 Utsu Fashion | Premium Clothing Brand
+</footer>
+
+<script>
+
+let cart = []
+
+function addCart(item){
+cart.push(item)
+
+let list = document.getElementById("cartItems")
+list.innerHTML=""
+
+cart.forEach(i=>{
+let li=document.createElement("li")
+li.innerText=i
+list.appendChild(li)
+})
+}
+
+function filterProducts(category){
+
+let cards=document.querySelectorAll(".card")
+
+cards.forEach(card=>{
+if(category=="all" || card.dataset.category==category){
+card.style.display="block"
+}else{
+card.style.display="none"
+}
+})
+
+}
+
+function searchProducts(){
+
+let input=document.getElementById("search").value.toLowerCase()
+let cards=document.querySelectorAll(".card")
+
+cards.forEach(card=>{
+let title=card.querySelector("h3").innerText.toLowerCase()
+
+if(title.includes(input)){
+card.style.display="block"
+}else{
+card.style.display="none"
+}
+
+})
+
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark")
+}
+
+</script>
+
+</body>
+</html>
